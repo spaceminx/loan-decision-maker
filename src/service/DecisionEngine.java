@@ -4,32 +4,39 @@ import model.DecisionResult;
 
 public class DecisionEngine {
 
-
+    int findFirstValidLoan(int loanPeriod, int creditModifier){
+        int newMaxLoan;
+        for (int i = loanPeriod; i <= 60; i++) {
+            newMaxLoan = creditModifier * i;
+            if (newMaxLoan >= 2000 && newMaxLoan <= 10000) {
+                return newMaxLoan;
+            }
+        }
+        return 0;
+    }
 
     DecisionResult decision(int creditModifier, int loanAmount, int loanPeriod) {
 
         if (loanAmount < 2000 || loanAmount > 10000) {
-            throw new RuntimeException();
+            throw new IllegalArgumentException();
         }
         if (loanPeriod < 12 || loanPeriod > 60) {
-            throw new RuntimeException();
+            throw new IllegalArgumentException();
         }
 
-        // arvutan antud perioodi suurima summa
-        //
         int maxLoan = creditModifier * loanPeriod;
-        // if requester max loan is under 2k
-        if (maxLoan < 2000) {
-            int newMaxLoan = maxLoan;
-            for (int i = loanPeriod; i < 60; i++) {
-                newMaxLoan = creditModifier * i;
 
-                if (newMaxLoan >= 2000 &&
-                    newMaxLoan <= 10000 &&
-                    newMaxLoan >= loanAmount)
-                {return new DecisionResult("positive", newMaxLoan);}
+        if (maxLoan < 2000) {
+            int firstValidLoan = findFirstValidLoan(loanPeriod, creditModifier);
+
+            if (firstValidLoan == 0){
+                return new DecisionResult("negative", 0);
             }
-            return new DecisionResult("negative", newMaxLoan);
+            if(firstValidLoan < loanAmount){
+                return  new DecisionResult("negative", firstValidLoan);
+            }
+            return new DecisionResult("positive", firstValidLoan);
+
         }
         // if requester max loan is over 10k
         if (maxLoan > 10000) {
@@ -39,14 +46,11 @@ public class DecisionEngine {
             return new DecisionResult("negative", 10000);
         }
         else {
-            double creditScore = (double) (creditModifier / loanAmount) * loanPeriod;
-            String decision = "";
-            if (creditScore < 1) {
-                decision = "negative";
-
+            if (maxLoan >= loanAmount) {
+                return new DecisionResult("positive", maxLoan);
             }
             else{
-                decision = "positive";
+                return new DecisionResult("negative", maxLoan);
             }
         }
 
