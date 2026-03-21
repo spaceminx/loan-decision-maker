@@ -17,7 +17,7 @@ public class DecisionController {
     @PostMapping("/decision")
     public DecisionResult getDecision(@RequestBody DecisionRequest request){
         if (mockDatabase.hasDebt(request.getPersonalCode())){
-            return new DecisionResult("negative", 0);
+            return new DecisionResult("negative", 0, 0);
         }
         return decisionEngine.decision(
                 mockDatabase.getCreditModifier(request.getPersonalCode()),

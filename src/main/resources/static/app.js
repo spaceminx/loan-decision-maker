@@ -22,8 +22,14 @@ document.getElementById("loanForm").addEventListener("submit", async function (e
 
         const data = await response.json();
 
-        document.getElementById("result").innerText =
-            `Decision: ${data.decision}, Amount: ${data.amount} €`;
+        let resultText = `Decision: ${data.decision}, Amount: ${data.amount} €`;
+
+        // Check, if input and output loanPeriods are different
+        if(Number(data.loanPeriod) !== loanPeriod){
+            resultText += `\nAdjusted period: ${data.loanPeriod} months`;
+        }
+
+        document.getElementById("result").innerText = resultText;
 
     } catch (error) {
         document.getElementById("result").innerText = "Error calling API";
