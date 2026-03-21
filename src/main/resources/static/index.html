@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Decision</title>
+</head>
+<body>
+
+<h2>Loan Decision Maker</h2>
+
+<form id="loanForm">
+    <label>Personal Code:</label><br>
+    <input type="text" id="personalCode" required><br><br>
+
+    <label>Loan Amount (2000-10000€):</label><br>
+    <input type="number" id="loanAmount" min="2000" max="10000" required><br><br>
+
+    <label>Loan Period (12-60 months):</label><br>
+    <input type="number" id="loanPeriod" min="12" max="60" required><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<h3>Result:</h3>
+<p id="result"></p>
+
+<hr>
+
+<h4>Test codes:</h4>
+<ul>
+    <li>49002010965 (debt)</li>
+    <li>49002010976 (segment 1)</li>
+    <li>49002010987 (segment 2)</li>
+    <li>49002010998 (segment 3)</li>
+</ul>
+
+<script src="app.js"></script>
+
+</body>
+</html>
