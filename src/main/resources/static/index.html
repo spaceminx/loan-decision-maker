@@ -2,37 +2,170 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Loan Decision</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2933;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            margin: 0 0 24px;
+            color: #52606d;
+            font-size: 15px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd2d9;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2684ff;
+            box-shadow: 0 0 0 3px rgba(38, 132, 255, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #2684ff;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #186fd6;
+        }
+
+        .result-box {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #d9e2ec;
+        }
+
+        .result-title {
+            margin: 0 0 8px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .result-text {
+            margin: 0;
+            color: #334e68;
+        }
+
+        .test-codes {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #e4e7eb;
+        }
+
+        .test-codes h2 {
+            margin: 0 0 10px;
+            font-size: 16px;
+        }
+
+        .test-codes ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #52606d;
+        }
+
+        .test-codes li {
+            margin-bottom: 6px;
+        }
+    </style>
 </head>
 <body>
+<div class="page">
+    <div class="card">
+        <h1>Loan Decision Maker</h1>
+        <p class="subtitle">Enter user data to receive a loan decision and the maximum approved amount.</p>
 
-<h2>Loan Decision Maker</h2>
+        <form id="loanForm">
+            <div class="field">
+                <label for="personalCode">Personal Code:</label>
+                <input type="text" id="personalCode" required>
+            </div>
 
-<form id="loanForm">
-    <label>Personal Code:</label><br>
-    <input type="text" id="personalCode" required><br><br>
+            <div class="field">
+                <label for="loanAmount">Loan Amount (2000-10000€):</label>
+                <input type="number" id="loanAmount" min="2000" max="10000" required>
+            </div>
 
-    <label>Loan Amount (2000-10000€):</label><br>
-    <input type="number" id="loanAmount" min="2000" max="10000" required><br><br>
+            <div class="field">
+                <label for="loanPeriod">Loan Period (12-60 months):</label>
+                <input type="number" id="loanPeriod" min="12" max="60" required>
+            </div>
 
-    <label>Loan Period (12-60 months):</label><br>
-    <input type="number" id="loanPeriod" min="12" max="60" required><br><br>
+            <button type="submit">Get decision</button>
+        </form>
 
-    <button type="submit">Submit</button>
-</form>
+        <div class="result-box">
+            <p class="result-title">Result</p>
+            <p class="result-text" id="result">No decision yet.</p>
+        </div>
 
-<h3>Result:</h3>
-<p id="result"></p>
-
-<hr>
-
-<h4>Test codes:</h4>
-<ul>
-    <li>49002010965 (debt)</li>
-    <li>49002010976 (segment 1)</li>
-    <li>49002010987 (segment 2)</li>
-    <li>49002010998 (segment 3)</li>
-</ul>
+        <div class="test-codes">
+            <h2>Test codes</h2>
+            <ul>
+                <li>49002010965 — debt</li>
+                <li>49002010976 — segment 1 (credit modifier 100)</li>
+                <li>49002010987 — segment 2 (credit modifier 300)</li>
+                <li>49002010998 — segment 3 (credit modifier 1000)</li>
+            </ul>
+        </div>
+    </div>
+</div>
 
 <script src="app.js"></script>
 
