@@ -51,10 +51,13 @@ The initial structure of the project was generated using Spring Initializr (http
 - Spring Boot
 - Maven
 - HTML, JavaScript
+- Docker, Docker Compose
 
 ---
 
-## Running the Application
+## Running the Application with Docker
+
+> **Note:** Port 8080 must be free before running the application or change it in docker-compose.yml file.
 
 ### 1. Clone the repository
 
@@ -62,13 +65,11 @@ git clone https://github.com/spaceminx/loan-decision-maker.git
 
 cd loan-decision-maker
 
-### 2. Run backend
+### 2. Build and run the application
 
-./mvnw spring-boot:run
+docker compose up --build
 
-Or run 'LoanDecisionMakerApplication' from your IDE.
-
-### 3. Open frontend
+### 3. Open the application
 
 Open in browser:
 - http://localhost:8080/
