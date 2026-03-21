@@ -1,0 +1,6 @@
+services:
+  loan-decision-maker:
+    build: .
+    container_name: loan-decision-maker
+    ports:
+      - "8080:8080"
