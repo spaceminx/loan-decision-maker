@@ -4,6 +4,8 @@ A simple application, that evaluates loan applications and returns a decision an
 
 The project is based on Spring Boot backend and simple frontend solution.
 
+The initial structure of the project was generated using Spring Initializr (https://start.spring.io).
+
 ---
 
 ## Design Decisions
