@@ -60,14 +60,19 @@ The initial structure of the project was generated using Spring Initializr (http
 > **Note:** Port 8080 must be free before running the application or change it in docker-compose.yml file.
 
 ### 1. Clone the repository
-
+```
 git clone https://github.com/spaceminx/loan-decision-maker.git
+```
 
+```
 cd loan-decision-maker
+```
 
 ### 2. Build and run the application
 
+```
 docker compose up --build
+```
 
 ### 3. Open the application
 
