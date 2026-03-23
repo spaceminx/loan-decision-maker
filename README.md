@@ -57,7 +57,9 @@ The initial structure of the project was generated using Spring Initializr (http
 
 ## Running the Application with Docker
 
-> **Note:** Port 8080 must be free before running the application or change it in docker-compose.yml file.
+> **Note:**
+>  - Make sure Docker is installed and running.
+>  - Port 8080 must be free before running the application or change it in docker-compose.yml file.
 
 ### 1. Clone the repository
 ```
